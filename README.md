@@ -1,4 +1,4 @@
-# ChatBI-V1 — 股票投研智能问答机器人
+# ChatBI — 智能问答机器人
 
 基于 LLM（通义千问 qwen-max）的 A 股行情自然语言查询与分析系统。支持 SQL 查询、ARIMA 预测、布林带异常检测，自动生成可视化图表。
 
@@ -29,22 +29,18 @@ ChatBI-V1/
 ├── assistant_stock_bot-3.py          # 主版本：exc_sql + ARIMA + 布林带
 ├── assistant_stock_bot-2.py          # v2：exc_sql + ARIMA
 ├── assistant_stock_bot.py            # v1：仅 exc_sql
-├── assistant_ticket_bot-3.py         # 门票助手（Universal Studios 订单分析）
 ├── fetch_stock_prices.py             # 数据采集（Tushare → Excel）
 ├── stock_bot_evaluator.py            # 自动化评测框架
 ├── faq.txt                           # RAG 知识库
 ├── stock_prices.xlsx                 # 行情原始数据（4 只股票）
 ├── eval/
 │   └── stock_eval_dataset.json       # 61 条评测用例
-├── eval_reports/                     # 评测报告输出
-├── image_show/                       # 运行时生成的图表
 ├── ChatBI-V1-nanobot-cli/            # nanobot 引擎复刻版
 │   └── stock-agent/
 │       ├── agent.py                  # CLI 入口
 │       ├── config.json
 │       ├── lib/                      # 业务逻辑
 │       └── tools/                    # exc_sql / arima_stock / boll_detection
-└── CASE-nanobot使用/                 # nanobot 参考案例（content-builder 等）
 ```
 
 ## 数据
@@ -64,7 +60,7 @@ ChatBI-V1/
 
 - Python 3.10+
 - MySQL（需预先建表并导入 `stock_prices.xlsx`）
-- [DashScope API Key](https://dashscope.console.aliyun.com/)
+
 
 ### 安装
 
@@ -82,7 +78,7 @@ export MYSQL_HOST="localhost"
 export MYSQL_PORT="3306"
 export MYSQL_USER="root"
 export MYSQL_PASSWORD="your_password"
-export MYSQL_DATABASE="stock_price"
+export MYSQL_DATABASE="your_database_name"
 ```
 
 ### 数据库建表与导入
